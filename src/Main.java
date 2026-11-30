@@ -15,7 +15,7 @@ public void bookSeat(char[][] seats, String seatNum) {
     col--;
     if (row >= seats.length || row < 0 || col >= seats[0].length || col < 0) {
         System.out.println("Invalid Input");
-    } else if (seats[row][col] == '0') {
+    } else if (seats[row][col] == 'O') {
         seats[row][col] = 'X';
         System.out.println("Booking Done Successfully");
     } else {
@@ -31,7 +31,7 @@ public void cancelBooking(char[][] seats, String seatNum) {
     if (row >= seats.length || row < 0 || col >= seats[0].length || col < 0) {
         System.out.println("Invalid Input");
     } else if (seats[row][col] == 'X') {
-        seats[row][col] = '0';
+        seats[row][col] = 'O';
         System.out.println("Canceling Done Successfully");
     } else {
         System.out.println("This seat is not booked");
@@ -45,7 +45,7 @@ public void showAllMovies(String[] movies) {
     }
 }
 
-public void ShowNumOfAvailableAndBookedSeats(char[][] seats) {
+public void showNumOfAvailableAndBookedSeats(char[][] seats) {
     int availale = 0;
     int booked = 0;
     for (int i = 0; i < seats.length; i++) {
@@ -59,7 +59,7 @@ public void ShowNumOfAvailableAndBookedSeats(char[][] seats) {
     }
     System.out.println("Availale Seats: " + availale);
     System.out.println("Booked Seats: " + booked);
-    double occupancyPercentage = ((double) booked / (seats.length + seats[0].length)) * 100;
+    double occupancyPercentage = ((double) booked / (seats.length * seats[0].length)) * 100;
     if (occupancyPercentage > 80) {
         System.out.println("Almost Full");
     }
@@ -74,7 +74,7 @@ void main() {
     char[][] seats = new char[rows][cols];
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
-            seats[i][j] = '0';
+            seats[i][j] = 'O';
         }
     }
 
@@ -104,21 +104,32 @@ void main() {
             case 2:
                 System.out.print("Enter the seat number: ");
                 String seatNumToBook = scan.next();
+                while (seatNumToBook.length() != 2) {
+                    System.out.println("Invalid Input.Try again");
+                    System.out.print("Enter the seat number: ");
+                    seatNumToBook = scan.next();
+                }
                 bookSeat(seats, seatNumToBook);
                 break;
             case 3:
                 System.out.print("Enter the seat number to cancel: ");
                 String seatNumToCancel = scan.next();
+                while (seatNumToCancel.length() != 2) {
+                    System.out.println("Invalid Input.Try again");
+                    System.out.print("Enter the seat number to cancel: ");
+                    seatNumToCancel = scan.next();
+                }
                 cancelBooking(seats, seatNumToCancel);
                 break;
             case 4:
                 showAllMovies(movieNames);
                 break;
             case 5:
-                ShowNumOfAvailableAndBookedSeats(seats);
+                showNumOfAvailableAndBookedSeats(seats);
                 break;
             case 0:
                 exit = true;
+                System.out.println("Goodbye! Thank you for using our application.");
                 break;
             default:
                 System.out.println("Invalid choice");
